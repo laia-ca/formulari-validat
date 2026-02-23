@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva coworking</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <main>
+        <h1>Reserva tu espacio de trabajo</h1>
+
+        <form id="formularioReserva" novalidate>
+            <fieldset>
+                <legend>Datos de la persona solicitante</legend>
+                <p>
+                    <label for="nombre">Nombre y apellidos:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Mariano Gómez" required tabindex="1">
+                    <span class="error" id="error-nombre"></span>
+                </p>
+                <p>
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required tabindex="2">
+                    <span class="error" id="error-email"></span>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Configuración de la reserva</legend>
+                <p>
+                    <label for="sala">Tipo de pase:</label>
+                    <select id="sala" name="sala" required tabindex="3">
+                        <option value="" data-precio="0">-- Selecciona un espacio --</option>
+                        <optgroup label="Individual">
+                            <option value="flexible" data-precio="15">Puesto flexible: puede cambiar según el día (15€)
+                            </option>
+                            <option value="fijo" data-precio="25">Puesto fijo: siempre el mismo espacio (25€)</option>
+                        </optgroup>
+                        <optgroup label="Grupo">
+                            <option value="privada" data-precio="60">Sala privada (60€) - Máx 4 pers.</option>
+                            <option value="reunion" data-precio="80">Sala de reuniones (80€) - Máx 8 pers.</option>
+                            <option value="formacion" data-precio="100">Aula de formación (100€) - Máx 15 pers.</option>
+                        </optgroup>
+                    </select>
+                    <span class="error" id="error-sala"></span>
+                </p>
+
+                <p>
+                    <label for="asistentes">Número de personas:</label>
+                    <input type="number" id="asistentes" name="asistentes" min="1" required disabled tabindex="4">
+                    <small id="info-asistentes">(Selecciona un pase de grupo primero)</small>
+                    <span class="error" id="error-asistentes"></span>
+                </p>
+
+                <p>
+                    <label for="fecha">Fecha de reserva:</label>
+                    <input type="date" id="fecha" name="fecha" required tabindex="5">
+                    <span class="error" id="error-fecha"></span>
+                </p>
+
+                <fieldset class="sin-borde">
+                    <legend class="texto-label">Servicios adicionales:</legend>
+                    <ul class="lista-opciones">
+                        <li><label><input type="checkbox" name="extras" value="elevable" data-precio="5" tabindex="7">
+                                Mesa elevable (+5€)</label></li>
+                        <li><label><input type="checkbox" name="extras" value="proyector" data-precio="10" tabindex="8">
+                                Proyector (+10€)</label></li>
+                        <li><label><input type="checkbox" name="extras" value="catering" data-precio="30" tabindex="9">
+                                Catering (+30€)</label></li>
+                        <li><label><input type="checkbox" name="extras" value="monitor" data-precio="7" tabindex="10">
+                                Monitor (+7€)</label></li>
+                        <li><label><input type="checkbox" name="extras" value="parking" data-precio="8" tabindex="11">
+                                Parking todo el día (+8€)</label></li>
+                    </ul>
+                </fieldset>
+
+                <p>
+                    <label for="mensaje">Observaciones:</label>
+                    <textarea id="mensaje" name="mensaje" maxlength="200" rows="3"
+                        placeholder="Coméntanos lo que necesites saber..." tabindex="12"></textarea>
+                </p>
+            </fieldset>
+
+            <div class="caja-precio">
+                Total de la reserva: <span id="precioTotal">0.00</span>€
+            </div>
+
+            <button type="submit" tabindex="13">Confirmar y reservar</button>
+            <div id="mensajeEstado" class="oculto"></div>
+        </form>
+    </main>
+
+    <script src="validacion.js"></script>
+</body>
+
+</html>

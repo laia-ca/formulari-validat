@@ -1,0 +1,206 @@
+/* BASE Y TIPOGRAFÍA */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+main {
+    background: rgba(255, 255, 255, 0.8);
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #d153ac;
+    margin-bottom: 30px;
+}
+
+/* ESTRUCTURA SEMÁNTICA */
+fieldset {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+legend {
+    font-weight: bold;
+    color: #7e35be;
+    padding: 0 10px;
+}
+
+.sin-borde {
+    border: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.texto-label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* ELEMENTOS DEL FORMULARIO */
+p {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #dcdde1;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+    background-color: #f0f7ff;
+}
+
+input:disabled {
+    background-color: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* OPCIONES ADICIONALES */
+.lista-opciones {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.lista-opciones li {
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 8px;
+    transition: background 0.3s;
+}
+
+.lista-opciones li:hover {
+    background: #f0f7ff;
+}
+
+.lista-opciones label {
+    font-weight: normal;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+}
+
+.lista-opciones input {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+/* PRECIO Y ACCIÓN FINAL */
+.caja-precio {
+    background: #e6f4ea;
+    border: 2px solid #34a853;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+#precioTotal {
+    color: #1e8e3e;
+    font-size: 1.6rem;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: #7e35be;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.3s;
+}
+
+button:hover {
+    background-color: #d153ac;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* MENSAJES DE ERROR Y ESTADO */
+.error {
+    color: #d93025;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+    min-height: 1.2em;
+}
+
+.input-error {
+    border-color: #d93025 !important;
+}
+
+#mensajeEstado {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.exito {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.oculto {
+    display: none;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 480px) {
+    .lista-opciones {
+        grid-template-columns: 1fr;
+    }
+}
